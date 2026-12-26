@@ -31,6 +31,12 @@ dgambin_single = function(x, alpha, maxoctave, log = FALSE)
 #' @details \code{dgambin} gives the distribution function of a mixture gambin, so all octaves sum to 1.
 #' \code{gambin_exp} multiplies this by the total number of species to give the expected GamBin distribution in units of species, 
 #' for comparison with empirical data.  
+#'
+#' Note that \code{rgambin} returns a vector of randomly drawn octave numbers, so calling
+#' \code{table(x)} directly on the result can miss out octaves with zero observations
+#' (for example, when \code{n} is small). To retain all octaves from \code{0} to
+#' \code{max(maxoctave)}, convert \code{x} to a factor with
+#' \code{levels = 0:max(maxoctave)} before calling \code{table}.
 #' @return A vector with length MaxOctave + 1 of the expected number of species in each octave
 #' @references Matthews, T. J., Borregaard, M. K., Gillespie, C. S., Rigal,
 #'   F., Ugland, K. I., Krüger, R. F., . . . Whittaker, R. J. (2019) Extension of
@@ -57,7 +63,8 @@ dgambin_single = function(x, alpha, maxoctave, log = FALSE)
 #' 
 #' ##draw random values from a gambin distribution 
 #' x = rgambin(1e6, alpha = 2, maxoctave = 7) 
-#' x = table(x)
+#' ##convert to factor with all octave levels so table() does not miss out zero-count octaves
+#' x = table(factor(x, levels = 0:7))
 #' freq = as.vector(x)
 #' values = as.numeric(as.character(names(x)))
 #' abundances = data.frame(octave=values, species = freq)
